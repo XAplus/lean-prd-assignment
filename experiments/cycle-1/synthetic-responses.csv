@@ -1,0 +1,7 @@
+source,session_id,variant,result,reason_code,qualitative_note
+synthetic,S01,home,confirmed,,가상 시나리오 — 가까운 장소를 우선하며 인수 번호로 충분하다고 설정
+synthetic,S02,home,held,location_trust,가상 시나리오 — 운영자와 분실 책임을 알기 어려우면 보류하도록 설정
+synthetic,S03,home,held,location_trust,가상 시나리오 — 낯선 주거지보다 매장 내 인계를 선호하도록 설정
+synthetic,S04,home,confirmed,,가상 시나리오 — 시간 조건이 일정과 맞으면 확정하도록 설정
+synthetic,S05,home,held,location_trust,가상 시나리오 — 공개된 운영 거점에서만 짐을 맡기도록 설정
+synthetic,S06,home,held,price,가상 시나리오 — 사전에 예산 상한을 4천원으로 잡아 보류하도록 설정

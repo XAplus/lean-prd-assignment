@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>짐틈 · 보관 요청 실험</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f3e9; color: #142e27; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 40rem; margin: 2rem auto; padding: 1.25rem; }
+    article { background: #fff; padding: clamp(1.25rem, 5vw, 2.5rem); border: 1px solid #b5c4b8; border-radius: 1rem; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.75rem); line-height: 1.15; margin: .2rem 0 1rem; }
+    .notice { padding: .7rem 1rem; background: #e4f0e9; border-radius: .5rem; }
+    dl { display: grid; grid-template-columns: 6rem 1fr; gap: .5rem 1rem; margin: 1.5rem 0; }
+    dt { color: #3f5c52; } dd { margin: 0; font-weight: 650; }
+    button, select { min-height: 2.75rem; font: inherit; border-radius: .5rem; border: 1px solid #32634d; }
+    button { padding: .5rem 1rem; cursor: pointer; background: #fff; color: #142e27; }
+    button.primary { background: #174f3a; color: #fff; }
+    :focus-visible { outline: 3px solid #864000; outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    label, select, output { display: block; margin: .75rem 0; }
+    output { font-weight: 650; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><strong>짐틈</strong> · 부산역</p>
+    <article>
+      <h1>체크인 전 짐 보관</h1>
+      <p class="notice">가상 실험입니다. 버튼을 눌러도 예약·결제·개인정보 제출이 발생하지 않습니다.</p>
+      <p>오전 10시에 부산역에 도착했고 숙소에는 오후 3시부터 들어갈 수 있습니다. 아래 조건이라면 짐을 맡기겠습니까?</p>
+      <dl>
+        <dt>보관 장소</dt><dd id="location">개인이 운영하는 주거지</dd>
+        <dt>이동</dt><dd>부산역에서 도보 5분</dd>
+        <dt>접수</dt><dd>10시 30분부터</dd>
+        <dt>찾는 시간</dt><dd>17시</dd>
+        <dt>요금</dt><dd>캐리어 1개 5,000원</dd>
+        <dt>인수 절차</dt><dd>보관 담당자에게 짐을 건네고 확인 번호 받기</dd>
+      </dl>
+      <form id="decision">
+        <div class="actions">
+          <button class="primary" type="submit">가상 요청 최종 확정</button>
+          <button type="button" id="hold" aria-expanded="false" aria-controls="reasons">요청 보류</button>
+        </div>
+        <div id="reasons" hidden>
+          <label for="reason">주된 보류 사유</label>
+          <select id="reason">
+            <option value="">선택</option>
+            <option value="location_trust">장소 또는 운영 책임에 대한 신뢰</option>
+            <option value="price">가격</option>
+            <option value="schedule">시간</option>
+            <option value="other">기타</option>
+          </select>
+          <button type="button" id="save-hold">보류 결과 확인</button>
+        </div>
+      </form>
+      <output id="result" aria-live="polite"></output>
+    </article>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const variant = query.get('variant') === 'partner' ? 'partner' : 'home';
+    if (variant === 'partner') {
+      document.querySelector('#location').textContent = '파트너 매장 보관 거점';
+    }
+    const decision = document.querySelector('#decision');
+    const result = document.querySelector('#result');
+    const hold = document.querySelector('#hold');
+    const reason = document.querySelector('#reason');
+
+    function finish(event, message) {
+      if (decision.hidden) return;
+      decision.hidden = true;
+      result.dataset.event = event;
+      result.textContent = message;
+    }
+
+    decision.addEventListener('submit', (event) => {
+      event.preventDefault();
+      finish('request_confirmed', '가상 요청을 확정했습니다.');
+    });
+    hold.addEventListener('click', () => {
+      document.querySelector('#reasons').hidden = false;
+      hold.setAttribute('aria-expanded', 'true');
+      reason.focus();
+    });
+    document.querySelector('#save-hold').addEventListener('click', () => {
+      if (!reason.value) {
+        result.textContent = '보류 사유를 선택해 주세요.';
+        reason.focus();
+        return;
+      }
+      result.dataset.reason = reason.value;
+      finish('request_held', '보류 결과를 확인했습니다.');
+    });
+  </script>
+</body>
+</html>

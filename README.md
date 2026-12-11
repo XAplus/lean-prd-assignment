@@ -20,3 +20,15 @@ Claude Code를 저장소 루트에서 열고 다음 프롬프트를 사용할 �
 ```sh
 python3 .claude/skills/lean-prd/scripts/validate_prd.py docs/prd
 ```
+
+## 실험과 기록
+
+- [Cycle 1 증빙 및 프로토타입](experiments/cycle-1/README.md)
+- [Skill 실행 기록과 Claude Code 재현 프롬프트](docs/skill-session.md)
+- [회고 초안](RETROSPECTIVE.md)
+
+가상 참가자 6개 중 확정은 2개, 장소 신뢰 보류는 3개였다. 사전 기준을 적용한 리허설에서 P1 Pivot을 반영했고 실제 표본은 0명이다. 실제 운영 결정은 보류 상태다.
+
+```sh
+python3 experiments/cycle-1/analyze.py
+```

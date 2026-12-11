@@ -2,7 +2,7 @@
 
 | 제품 | 버전 | 최종 수정 | 관련 가설 |
 |---|---|---|---|
-| 짐틈 | 0.1 | 2026-12-11 | 전체 |
+| 짐틈 | 0.2 | 2026-12-11 | 전체 |
 
 ## 1. 아키텍처 개요
 
@@ -33,7 +33,7 @@ flowchart LR
 
 ## 3. 분석 · 실험 · Feature Flag
 
-E1 플래그는 `variant=home`이다. 장소를 비교할 후속 실험에서만 `variant=partner`를 연다. 참가자에게 고정 링크를 전달하여 조건 오염을 줄인다. 가상 결과는 `source=synthetic`로 분리하며 Actions에는 실제 참가자 원자료를 올리지 않는다. Actions는 PRD 검증과 가상 CSV 집계 규칙을 실행한다. 상용 도구를 도입하면 가격은 그 시점에 재검토한다.
+E1 플래그는 `variant=home`이다. E5에서 장소를 비교할 때 `variant=partner`를 연다. E5는 실험 전에 만든 무작위 배정표에 따라 각 참가자에게 한 링크만 전달한다. URL 변수는 접근 제어가 아니라 실험 화면 선택에만 쓰인다. 가상 결과는 `source=synthetic`로 분리하며 Actions에는 실제 참가자 원자료를 올리지 않는다. Actions는 PRD 검증과 가상 CSV 집계 규칙을 실행한다. 상용 도구를 도입하면 가격은 그 시점에 재검토한다.
 
 공식 문서 확인일 2026-12-11. URL 쿼리 읽기, Python CSV 행 파싱, 비공개 저장소의 계정별 Actions 사용량을 각각 확인했다. 월 0원은 기존 장비와 포함량을 쓰는 이 실험의 비용 가정이다. [MDN URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) · [Python csv](https://docs.python.org/3.12/library/csv.html) · [GitHub Actions 과금](https://docs.github.com/en/actions/concepts/billing-and-usage)
 
